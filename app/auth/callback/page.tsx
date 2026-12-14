@@ -48,9 +48,11 @@ export default function AuthCallback() {
       {error ? (
         <div className="max-w-sm">
           <h1 className="mb-2 text-xl font-bold">That link didn’t work</h1>
-          <p className="mb-4 text-muted-foreground">{error}. Links work once and expire after an hour.</p>
+          <p className="mb-4 text-muted-foreground">
+            This can happen when the email is opened in a different browser or app. Sign in with the 6-digit code instead.
+          </p>
           <a className="underline" href="/login">
-            Send a new link
+            Get a sign-in code
           </a>
         </div>
       ) : (

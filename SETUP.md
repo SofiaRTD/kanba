@@ -41,11 +41,11 @@ In Supabase, go to **Authentication**:
 1. **Sign In / Providers**: make sure **Email** is on, and switch **Allow new users to sign up** *off*.
    This is what makes the tracker invite-only.
 2. **URL Configuration**: you will come back here after step 5 to put in your website address.
-3. **Emails > Templates > Magic Link**: replace the message body with the contents of
-   `supabase/email-templates/magic-link.html` and press **Save**. Change the subject to
-   `Your Shabu Shabu tracker sign-in code`. Every sign-in and invite email then has a 6-digit code as
-   well as a button. The code works even when the button doesn't, for example when the email is opened
-   in a different app from the browser.
+3. **Emails > Templates**: open **Magic Link**, replace the message body with the contents of
+   `supabase/email-templates/magic-link.html`, change the subject to `Your Shabu Shabu tracker sign-in code`,
+   and press **Save**. Then open **Invite user** and do the same with `supabase/email-templates/invite.html`
+   (subject: `You're invited to the Shabu Shabu tracker`). The emails then carry a 6-digit code and a button
+   that works in any browser or app, on any device. The button uses your **Site URL** (step 5).
 4. **Set up your own email sender** (below). Supabase's built-in sender is only for testing: it sends just
    a few emails an hour, then shows "email rate limit exceeded".
 
