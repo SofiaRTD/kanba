@@ -41,18 +41,63 @@ In Supabase, go to **Authentication**:
 1. **Sign In / Providers**: make sure **Email** is on, and switch **Allow new users to sign up** *off*.
    This is what makes the tracker invite-only.
 2. **URL Configuration**: you will come back here after step 5 to put in your website address.
-3. **Emails > SMTP Settings**: Supabase's built-in email sender only sends a few emails an hour and is
-   meant for testing. Before you invite the whole crew, connect a real email sender (for example
-   [Resend](https://resend.com), which has a free plan). Supabase shows the fields to fill in.
+3. **Emails > Templates > Magic Link**: replace the message body with the contents of
+   `supabase/email-templates/magic-link.html` and press **Save**. Change the subject to
+   `Your Shabu Shabu tracker sign-in code`. Every sign-in and invite email then has a 6-digit code as
+   well as a button. The code works even when the button doesn't, for example when the email is opened
+   in a different app from the browser.
+4. **Set up your own email sender** (below). Supabase's built-in sender is only for testing: it sends just
+   a few emails an hour, then shows "email rate limit exceeded".
+
+### Your own email sender
+
+Pick **A** if you own a web domain (like `rexiefilms.com`), otherwise **B**.
+
+**A. Resend (free: 3,000 emails a month, 100 a day)**
+
+1. Sign up at [resend.com](https://resend.com).
+2. **Domains > Add Domain**, type your domain, and add the DNS records Resend shows at the company where
+   you bought the domain. Wait until Resend shows **Verified** (minutes to a few hours).
+3. **API Keys > Create API Key** with **Sending access**. Copy the key (it starts with `re_`).
+4. In Supabase, **Authentication > Emails > SMTP Settings**, switch on **Enable custom SMTP** and fill in:
+   - Sender email: `tracker@yourdomain.com` (any name at your verified domain)
+   - Sender name: `Shabu Shabu Tracker`
+   - Host: `smtp.resend.com`
+   - Port: `465`
+   - Username: `resend`
+   - Password: the `re_` API key
+
+   Press **Save**.
+
+**B. Gmail (no domain needed, about 500 emails a day)**
+
+1. On the Google account you want to send from, turn on **2-Step Verification**
+   ([myaccount.google.com/security](https://myaccount.google.com/security)).
+2. Open [myaccount.google.com/apppasswords](https://myaccount.google.com/apppasswords), create an app password
+   called `Supabase`, and copy the 16 letters.
+3. In Supabase, **Authentication > Emails > SMTP Settings**, switch on **Enable custom SMTP** and fill in:
+   - Sender email: that Gmail address
+   - Sender name: `Shabu Shabu Tracker`
+   - Host: `smtp.gmail.com`
+   - Port: `465`
+   - Username: that Gmail address
+   - Password: the 16-letter app password (no spaces)
+
+   Press **Save**.
+
+**Then, for either option:** go to **Authentication > Rate Limits** and raise **Rate limit for sending emails**
+to `100` per hour, and press **Save**.
 
 ## 4. Make yourself the first Producer
 
 1. Open `supabase/make-me-producer.sql`, copy it into the SQL Editor, change `YOUR-EMAIL@example.com`
    to your email (and the name if you like), and press **Run**.
-2. Go to **Authentication > Users > Add user > Send invitation**, and enter the same email.
+2. Go to **Authentication > Users > Add user > Create new user**, enter the same email, leave the password
+   empty, tick **Auto Confirm User**, and press **Create user**. No email is sent. (If you already invited
+   yourself, skip this.)
 
-You will get the invitation email once the website is live (step 5). If it arrives before then,
-just use the login page later instead.
+After step 5 you sign in on the tracker's own page with a code. Invite everyone else from the tracker's
+**People** view (step 6), not from the Supabase dashboard, so they are linked to their crew role.
 
 ## 5. Put the website live on Vercel
 
@@ -78,14 +123,14 @@ just use the login page later instead.
    - **Site URL**: your Vercel address
    - **Redirect URLs**: add `https://YOUR-ADDRESS/auth/callback`
 
-Now open your address, enter your email, and press the link in the email. You are in as Producer.
+Now open your address, enter your email, and type the code from the email (or press its button). You are in as Producer.
 
 ## 6. Invite the crew
 
 In the tracker, open **People**. The 24 crew roles are already there. For each person:
 press their row, fill in name, email and phone, choose their **Sign-in access**
 (Producer, Head of Department, Crew, or Contact only), and press **Save and invite**.
-They get an email with a one-time login link. No passwords.
+They get an email with a 6-digit code and a button. No passwords.
 
 To remove someone's access, open them and press **Set inactive**. They are locked out immediately;
 their tasks stay in the tracker.
