@@ -24,13 +24,14 @@ Allow about 45 minutes the first time.
 
 ## 2. Create the tables
 
-In your Supabase project, open **SQL Editor** (left sidebar), then for each of these three files
+In your Supabase project, open **SQL Editor** (left sidebar), then for each of these four files
 in this repository, in this order: open the file on GitHub, copy all of it, paste it into a new
 query, and press **Run**.
 
 1. `supabase/migrations/20261214000000_production_tracker.sql` (tables and access rules)
 2. `supabase/migrations/20261214010000_telegram.sql` (Telegram reminders)
-3. `supabase/seed.sql` (the 4 stages, 24 crew roles, 8 image boards and 45 starter tasks)
+3. `supabase/migrations/20261214020000_grants.sql` (table permissions for the app)
+4. `supabase/seed.sql` (the 4 stages, 24 crew roles, 8 image boards and 45 starter tasks)
 
 Each should finish with "Success. No rows returned".
 
